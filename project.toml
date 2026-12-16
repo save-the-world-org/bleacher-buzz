@@ -1,5 +1,8 @@
-# Cloud Native Buildpacks descriptor (kpack / pack build): Infrared builds the image from this file. The Paketo Node.js
-# buildpack installs the packages, runs `npm run build`, and starts `npm start` (next start), which listens on PORT.
+# Cloud Native Buildpacks descriptor (kpack / pack build): Infrared builds the image from this file. Paketo's web
+# servers buildpack installs the packages, runs `npm run build`, which writes the static export to out/, and serves out/
+# with nginx (nginx.conf). Node and the packages are for the build alone: the image holds nginx, nginx.conf and out/.
+# nginx.conf is what picks that buildpack: without it the build falls through to the Node.js one, which finds no start
+# script and fails, rather than ship a Node server.
 
 [_]
 schema-version = "0.2"
@@ -15,7 +18,14 @@ exclude = [".git/", "node_modules/", ".next/", ".next-build/", "*.tsbuildinfo", 
 # itself. npm run verify builds the same way (npm run build:image, scripts/build-as-image.mjs).
 #
 # Buildpacks run no npm script on their own: the Next build (package.json's `build`, which forces NODE_ENV=production)
-# has to be asked for, or `next start` finds no .next to serve.
+# has to be asked for, or nginx finds no out/ to serve.
 [[io.buildpacks.build.env]]
 name = "BP_NODE_RUN_SCRIPTS"
 value = "build"
+
+# What stays in the image once the build is done (Paketo's source-removal buildpack, the last step): the export and
+# nginx.conf. The source, the lockfile, the build's caches and the link to the packages go. The gate does the same to
+# its copy and checks every page is left (npm run build:image).
+[[io.buildpacks.build.env]]
+name = "BP_INCLUDE_FILES"
+value = "out/*:nginx.conf"
