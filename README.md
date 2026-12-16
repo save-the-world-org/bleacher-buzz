@@ -30,6 +30,6 @@ build's layout, the agent harness and `npm audit`.
 ## Deployment
 
 Bleacher Buzz runs on Infrared as the Product `bleacher-buzz`, with this repo as its delivery repo. Infrared builds the
-image with kpack from `project.toml` (the Paketo Node.js buildpack, Node 22: `npm run build`, then `next start` on
+image with kpack from `project.toml` (the Paketo Node.js buildpack, Node 26: `npm run build`, then `next start` on
 `PORT`). A deployment releases it with the api as one umbrella chart. Each environment sets `API_URL` to the api's
 Service, `http://bleacher-buzz-bleacher-buzz-api`.
