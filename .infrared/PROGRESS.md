@@ -30,3 +30,22 @@ runs webpack (`next build --webpack`), and the gate's build step, `npm run build
 nowhere a workstation would notice. This is the first Next.js app built on Infrared.
 
 **Next.** The rebuild, then the release into `bleacher-buzz-rc` with the api.
+
+## 2026-12-16: the newest of everything, for the security evidence
+
+**Done.** Node 26 (`engines` 26.x: the newest LTS the hosted plane's builder installs, 26.13.1) with @types/node
+26.6.12; TypeScript 7.0.2, the native compiler, in place of 5.5.3; the lockfile's transitive packages at the newest
+their dependents allow. Next 16.5.2, React 19.3.1 and the React types already were the newest. `npm run verify` passes,
+its build in the image build's layout with webpack. Syft 1.57.2 and Grype 0.122.1 find no vulnerability in a production
+install for linux/x64 or in the lockfile, dev packages included. Driven in headless Chrome against the api: 17 checks
+passed, among them the gate, both roles, the calendar, the refused calendar address and the nameless snack notes.
+
+**Learned.** Next 16.5.2 type-checks through the TypeScript CLI by default, so TypeScript 7, which has no JavaScript
+compiler API, works with it: a deliberate type error fails both `tsc` and the build. postcss 8.5.23 and styled-jsx 5.1.6
+stay where next pins them exactly. The image would still read not safe, for two causes outside this repo: the npm that
+every Node release bundles, up to Node 26.15.0 (npm 11.21.3; npm 12.2.3 too), carries tar 7.5.22, whose high
+advisories are fixed only in tar 8; and the builder's run image, ubuntu-noble-run 0.0.162, has a glibc fix waiting in
+0.0.175.
+
+**Next.** Rebase on `main`, push and open the pull request. The image's verdict waits on npm shipping tar 8 in a Node
+release the builder offers, and on the builder's run image.
