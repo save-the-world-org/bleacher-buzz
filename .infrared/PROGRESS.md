@@ -49,3 +49,25 @@ advisories are fixed only in tar 8; and the builder's run image, ubuntu-noble-ru
 
 **Next.** Rebase on `main`, push and open the pull request. The image's verdict waits on npm shipping tar 8 in a Node
 release the builder offers, and on the builder's run image.
+
+## 2026-12-16: static pages from nginx, and no Node in the image
+
+**Done.** The app builds as a static export (`output: "export"` in `next.config.mjs`; the manifest is written at build
+time), and the image comes from Paketo's web servers buildpack: Node 26 runs `npm run build`, nginx serves `out/`
+(`nginx.conf`), and source-removal keeps only `out/` and `nginx.conf` (`BP_INCLUDE_FILES`). nginx passes `/api/*` to
+the api with what Next's route sent (the content type, the cookies and `x-forwarded-proto`), never follows a redirect,
+answers 502 with the app's message when the api does not, and stops at start, naming `API_URL`, when it is unset. The
+route is gone; `next dev` rewrites `/api/*` to `API_URL`, or to `:8080`. The gate's build step now keeps what the image
+keeps, checks every page is there and runs `nginx -t` where nginx is installed; it fails on a missing page, a `pid`
+directive and a stray template action. Driven through nginx 1.31.11 against the api on a workstation: the gate, a
+coach's roster with an allergy and a medical note, a parent's without, a parent refused the roster save, a snack claim,
+client navigation between the tabs, a 404, the api down (502 with the app's message) and `next dev`'s rewrite.
+
+**Learned.** An image's files all carry the same time (1980), so nginx's `Last-Modified` and `ETag` could keep a page in
+a browser across releases: pages go out with `no-cache` and no validators, and only `_next/static/` is kept. Paketo's
+nginx buildpack fills in `nginx.conf` as a Go template at each start, comments included, and starts nginx with
+`-g "pid /tmp/nginx.pid;"`, so the file names no pid. With `output: "export"`, a metadata route such as the manifest
+needs `dynamic = "force-static"`. `next dev` in Next 16.5 writes two blocks of its own into `AGENTS.md`
+(`agentRules` and `experimental.agentUpgrade` turn them off); they stay out of commits.
+
+**Next.** The image's first build with the web servers buildpack, its verdict, and the release into `bleacher-buzz-rc`.
