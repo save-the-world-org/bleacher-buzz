@@ -2,6 +2,13 @@
 
 Newest first. Each with its why. A decision bigger than this repo belongs in the Product's own records.
 
+## 2026-12-16: TypeScript 7 and Node 26
+
+TypeScript 7.0, the native compiler, replaces 5.5.3, and Node is 26. **Why:** the newest stable release of each, for
+the image's security evidence. TypeScript was held at 5.5 while 7.0 was unproven with Next; Next 16.5 type-checks
+through the TypeScript CLI by default, which 7.0 provides, and a deliberate type error fails the gate's build. Node 26 is
+the newest LTS the platform's builder installs; the builder decides the patch (26.13.1 today).
+
 ## 2026-12-15: Next.js 16 and React 19
 
 **Why:** Next 14.2.35, the app's version until then, had 3 high and 1 critical advisories with no fix in 14, and 14 is
