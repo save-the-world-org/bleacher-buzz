@@ -26,7 +26,7 @@
       {
         "label": "build",
         "cmd": "npm run build:image",
-        "repair": "The production build as the image build runs it: a copy of the app in a directory of its own, with node_modules linked from this checkout (scripts/build-as-image.mjs), as Paketo's npm-install buildpack links it from a layer. Run npm ci first. It fetches the two Google fonts (next/font), so it needs the network. A failure here that a plain next build does not show is that layout: package.json's build keeps --webpack, since Turbopack resolves nothing outside the app's own directory."
+        "repair": "The production build as the image build runs it: a copy of the app in a directory of its own, with node_modules linked from this checkout (scripts/build-as-image.mjs), as Paketo's npm-install buildpack links it from a layer. Run npm ci first. It fetches the two Google fonts (next/font), so it needs the network. A failure here that a plain next build does not show is that layout: package.json's build keeps --webpack, since Turbopack resolves nothing outside the app's own directory. Every page is static (output: export), so a page or route that needs a server at request time fails the export: make it static, or move the work to the api. Then the copy keeps only what project.toml's BP_INCLUDE_FILES names, as the image build's last step does, and the step fails when nginx.conf or a page would be missing. Last, it fills in nginx.conf's template actions and runs nginx -t where nginx is installed: read nginx's own error, which names the line."
       },
       {
         "label": "dependencies",

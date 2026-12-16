@@ -9,7 +9,6 @@
     "dev": "next dev",
     "build": "NODE_ENV=production next build --webpack",
     "build:image": "node scripts/build-as-image.mjs",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
     "harness": "node .infrared/bin/infrared-harness.mjs validate",
     "verify": "npm run typecheck && npm run build:image && npm run harness && npm audit --omit=dev --audit-level=high"
