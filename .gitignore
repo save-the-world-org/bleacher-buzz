@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.next-build/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.env
+.DS_Store
+# The evidence of a session (the evidence skill): shown on a run, never committed.
+/.infrared/artifacts/

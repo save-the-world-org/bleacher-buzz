@@ -1,0 +1,159 @@
+:root {
+  color-scheme: light;
+  --paper: #eff4ee;
+  --card: #ffffff;
+  --ink: #1e2c22;
+  --sub: #55665a;
+  --line: rgba(27, 46, 32, 0.17);
+  --grass: #1f7a3c;
+  --grassDeep: #175c2d;
+  --chalk: rgba(255, 255, 255, 0.85);
+  --pop: #ffffff;
+  --popInk: #175c2d;
+  --popBg: #e3efe4;
+  --popDeep: #2f5c3d;
+  --danger: #c0271c;
+  /* Same hue split two ways: --danger fills (badges, buttons — white text on
+     top), --dangerText for red text/borders on a surface. Identical in light
+     mode; dark mode needs them to diverge to keep both legible. */
+  --dangerText: #c0271c;
+  --dangerBg: #fce7e2;
+  --amber: #33597f;
+  --amberBg: #e7eff6;
+  --cardPad: 13px 14px;
+  --topInset: env(safe-area-inset-top, 0px);
+  --botInset: env(safe-area-inset-bottom, 0px);
+  --disp: var(--font-disp), "Baloo 2", system-ui, sans-serif;
+}
+
+/* Dark mode: follows the system, overridable via <html data-theme="...">.
+   Grass stays the brand anchor (nudged brighter so green-on-dark text keeps
+   contrast); chalk, the team sticker, the white pop pill, and the avatar
+   chip colors are identical in both themes on purpose. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1511;
+    --card: #18211a;
+    --ink: #e9f1e9;
+    --sub: #9fafa2;
+    --line: rgba(219, 239, 222, 0.16);
+    --grass: #2e9a4e;
+    --grassDeep: #133f20;
+    --chalk: rgba(255, 255, 255, 0.88);
+    --popBg: #1c2d1f;
+    --popDeep: #a7d3ae;
+    --danger: #c7392c;
+    --dangerText: #f07a65;
+    --dangerBg: #33120e;
+    --amber: #7fa8ce;
+    --amberBg: #16222d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1511;
+  --card: #18211a;
+  --ink: #e9f1e9;
+  --sub: #9fafa2;
+  --line: rgba(219, 239, 222, 0.16);
+  --grass: #2e9a4e;
+  --grassDeep: #133f20;
+  --chalk: rgba(255, 255, 255, 0.88);
+  --popBg: #1c2d1f;
+  --popDeep: #a7d3ae;
+  --danger: #c7392c;
+  --dangerText: #f07a65;
+  --dangerBg: #33120e;
+  --amber: #7fa8ce;
+  --amberBg: #16222d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), "Nunito Sans", system-ui, sans-serif;
+  font-size: 16px;
+}
+
+a {
+  color: var(--grass);
+}
+a:hover {
+  color: var(--grassDeep);
+}
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg);
+  }
+}
+
+/* Hover/focus states the design specifies (inline styles can't express these). */
+.hoverCard {
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.hoverCard:hover {
+  border-color: var(--grass) !important;
+  transform: translateY(-2px);
+}
+.hoverRow:hover {
+  border-color: var(--grass) !important;
+}
+.hoverLink:hover {
+  color: var(--grass) !important;
+}
+.inp:focus {
+  border-color: var(--grass) !important;
+}
+.inpDanger:focus {
+  border-color: var(--dangerText) !important;
+}
+
+/* Google's calendar embed has no dark theme; approximate one with a filter. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gcalFrame {
+    filter: invert(0.92) hue-rotate(180deg) saturate(0.85);
+  }
+}
+:root[data-theme="dark"] .gcalFrame {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.85);
+}

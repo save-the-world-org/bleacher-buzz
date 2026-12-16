@@ -1,0 +1,17 @@
+# Cloud Native Buildpacks descriptor (kpack / pack build): Infrared builds the image from this file. The Paketo Node.js
+# buildpack installs the packages, runs `npm run build`, and starts `npm start` (next start), which listens on PORT.
+
+[_]
+schema-version = "0.2"
+name = "bleacher-buzz"
+
+# The agent harness and the workstation's files never ship in the image (ADR 0019). Nor does .git/: kpack's clone keeps
+# it, and its blobs hold every file left out here (infrared-docs-internal ADR 0093).
+[io.buildpacks]
+exclude = [".git/", "node_modules/", ".next/", ".next-build/", "*.tsbuildinfo", ".infrared/", ".claude/", "AGENTS.md", "CLAUDE.md"]
+
+# Buildpacks run no npm script on their own: the Next build (package.json's `build`, which forces NODE_ENV=production)
+# has to be asked for, or `next start` finds no .next to serve.
+[[io.buildpacks.build.env]]
+name = "BP_NODE_RUN_SCRIPTS"
+value = "build"
