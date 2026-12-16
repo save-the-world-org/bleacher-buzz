@@ -34,7 +34,8 @@ nothing else reaches.
   calendar or phone number: not in code, docs or commit messages. Sample data is invented, on `example.com` addresses
   and 555 numbers.
 - **House conventions:**
-  - Pin versions exactly in `package.json`. Node is 22 (`engines`), which the buildpack reads.
+  - Pin versions exactly in `package.json`. Node is 26 (`engines`), which the buildpack reads: the newest LTS the
+    platform's builder installs.
   - Run `npm run verify` before handing off, and drive anything a user sees in a browser.
   - Conventional commits, with no AI attribution of any kind.
   - Kubernetes commands name their context (`kubectl --context <cluster>`), never the current one.
