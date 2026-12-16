@@ -2,6 +2,15 @@
 
 Newest first. Each with its why. A decision bigger than this repo belongs in the Product's own records.
 
+## 2026-12-16: static pages from nginx, no Node in the image
+
+The app is a static export (`output: "export"`), and Paketo's web servers buildpack serves it with nginx
+(`nginx.conf`), which also passes the browser's `/api/*` calls to the api with what the Next.js route sent, and the
+image keeps only `out/` and `nginx.conf`. The route is gone; on a workstation `next dev` rewrites `/api/*` the same
+way. **Why:** the image's security evidence has to read safe, and an image with npm in it cannot: the npm of every Node
+release carries tar 7.5.22, whose high advisories are fixed only in tar 8. Every page was already static, so nothing a
+user sees needed a server at request time. The owner chose this over waiting for npm.
+
 ## 2026-12-16: TypeScript 7 and Node 26
 
 TypeScript 7.0, the native compiler, replaces 5.5.3, and Node is 26. **Why:** the newest stable release of each, for

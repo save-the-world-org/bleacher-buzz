@@ -10,8 +10,8 @@ A youth rec-league team's clubhouse, for its coaches and families:
 
 Families get in with a shared passcode; coaches get theirs. Admins can sign in with Google once the api has it set up.
 The data lives in the api,
-[bleacher-buzz-api](https://github.com/save-the-world-org/bleacher-buzz-api), and this Next.js app serves every page and
-proxies the browser's `/api/*` calls to it.
+[bleacher-buzz-api](https://github.com/save-the-world-org/bleacher-buzz-api). This Next.js app is built as static pages,
+which nginx serves, passing the browser's `/api/*` calls to the api.
 
 ## On a workstation
 
@@ -25,11 +25,13 @@ npm run dev
 ```
 
 Sign in with the api's `make run` passcodes. `npm run verify` is the gate: the type check, a production build in the image
-build's layout, the agent harness and `npm audit`.
+build's layout and a check of what the image keeps (with `nginx -t` where nginx is installed), the agent harness and
+`npm audit`.
 
 ## Deployment
 
 Bleacher Buzz runs on Infrared as the Product `bleacher-buzz`, with this repo as its delivery repo. Infrared builds the
-image with kpack from `project.toml` (the Paketo Node.js buildpack, Node 26: `npm run build`, then `next start` on
-`PORT`). A deployment releases it with the api as one umbrella chart. Each environment sets `API_URL` to the api's
-Service, `http://bleacher-buzz-bleacher-buzz-api`.
+image with kpack from `project.toml`: Paketo's web servers buildpack runs `npm run build` on Node 26, which writes the
+static export to `out/`, and serves it with nginx on `PORT` (`nginx.conf`). The image holds nginx and the pages, and no
+Node. A deployment releases it with the api as one umbrella chart. Each environment sets `API_URL` to the api's Service,
+`http://bleacher-buzz-bleacher-buzz-api`.

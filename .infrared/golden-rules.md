@@ -17,6 +17,9 @@ preference.
    deployments in 2026; on 2026-12-15 the proxy stopped falling back to a workstation's api address.)*
 6. **The proxy forwards only the content type, the cookies and `x-forwarded-proto`.** A probe through it that relies
    on `X-Passcode` is 401 whatever the api does: test the way the browser does, with the cookie. *(source: the app's
-   first deployments in 2026.)*
+   first deployments in 2026; nginx keeps the rule, `nginx.conf`, since 2026-12-16.)*
 7. **A buildpack runs no build script unless `project.toml` asks for one.** *(source: the app's first buildpack
    build, which served no `.next/` until `BP_NODE_RUN_SCRIPTS=build`.)*
+8. **Every file in an image carries the same time, 1980.** A static file's `Last-Modified` and `ETag` say nothing
+   about a release, so a page goes out with `no-cache` and no validators, and only `_next/static/`, named by content,
+   is kept. *(source: the move to nginx on 2026-12-16, where a page could otherwise have been kept across releases.)*

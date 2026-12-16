@@ -21,14 +21,15 @@ The code:
 
 | Path | What it is |
 |------|------------|
-| `src/app/` | the pages (roster, schedule, rulebook, safe snacks, the coach's edit pages), the layout and the manifest |
-| `src/app/api/[...path]/route.ts` | the proxy: the browser's `/api/*` calls, forwarded to the api at `API_URL` |
+| `src/app/` | the pages (roster, schedule, rulebook, safe snacks, the coach's edit pages), the layout and the manifest, every one static |
+| `nginx.conf` | the web server in the image: the static export, and the proxy that passes the browser's `/api/*` calls to the api at `API_URL` |
+| `next.config.mjs` | the static export for a build; for `next dev`, the same `/api/*` passed to the api |
 | `src/components/` | the views, forms and sheets; `AppShell.tsx` holds the session, the roster and every save |
 | `src/lib/api.ts` | the api's types and calls |
 | `src/lib/season.ts` | the sample season, its `.ics` file and Google Calendar links |
 | `src/lib/calendar.ts` | the one check on a team's calendar address |
-| `project.toml`, `logo.svg` | how Infrared's kpack builds the image; the Product's logo |
-| `scripts/build-as-image.mjs` | the gate's production build, in the image build's layout |
+| `project.toml`, `logo.svg` | how Infrared's kpack builds the image, and what the image keeps; the Product's logo |
+| `scripts/build-as-image.mjs` | the gate's production build, in the image build's layout, and the image it leaves |
 
 The api that keeps the data and decides who sees what is
 [save-the-world-org/bleacher-buzz-api](https://github.com/save-the-world-org/bleacher-buzz-api);
@@ -39,17 +40,23 @@ is the one its addresses serve.
 
 `npm run verify` runs the type check, the production build as the image build
 runs it (`npm run build:image`: a copy of the app with `node_modules` linked from
-outside it, as Paketo links it from a layer), the harness and `npm audit` of the
-runtime packages. The manifest's
+outside it, as Paketo links it from a layer; then only what `project.toml`
+keeps, a check that every page is in it, and `nginx -t` where nginx is
+installed), the harness and `npm audit` of the runtime packages. The manifest's
 `verify.layers` splits it into steps, each with what to do when it fails. There
 are no unit tests yet: drive the app (below) for anything a user sees.
 
 ## Driving it
 
 Run the api (`make run` in bleacher-buzz-api, on :8080), then `npm run dev` here,
-on :3000. The proxy finds the api on `http://localhost:8080` when `API_URL` is
-unset, so a workstation works the way an environment does, with no CORS. Sign in
-with the api's `make run` passcodes, and use invented data only.
+on :3000. `next dev` passes `/api/*` to `API_URL`, or to `http://localhost:8080`
+when it is unset, the way nginx does in an environment, so a workstation needs
+no CORS. Sign in with the api's `make run` passcodes, and use invented data
+only. A change to `nginx.conf` shows only behind nginx: the gate's `nginx -t`
+where nginx is installed, then `bleacher-buzz-rc`.
+
+`next dev` writes Next.js's own blocks into this file (`nextjs-agent-rules`,
+`nextjs-agent-upgrade`): leave them out of a commit.
 
 ## How a change lands
 
