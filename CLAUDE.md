@@ -28,7 +28,7 @@ nothing else reaches.
   | `API_URL` | runtime | the api's Service in the same environment, `http://bleacher-buzz-bleacher-buzz-api`. Unset on a workstation: `http://localhost:8080` |
   | `PORT` | runtime | the port `next start` listens on; the chart sets it |
   | `NEXT_PUBLIC_API_URL` | build | the browser calls the api directly, past the proxy; never set in an environment |
-  | `NEXT_BUILD_DIR` | build | a build directory other than `.next/`, so the gate's build leaves a dev server alone |
+  | `NEXT_BUILD_DIR` | build | a build directory other than `.next/`, so a build beside a dev server leaves it alone; the gate builds in a copy of its own |
 
 - **Nothing in this repository is real.** It is public. No real child, family, coach, team, league, field, address,
   calendar or phone number: not in code, docs or commit messages. Sample data is invented, on `example.com` addresses
