@@ -24,8 +24,8 @@ npm ci
 npm run dev
 ```
 
-Sign in with the api's `make run` passcodes. `npm run verify` is the gate: the type check, a production build, the agent
-harness and `npm audit`.
+Sign in with the api's `make run` passcodes. `npm run verify` is the gate: the type check, a production build in the image
+build's layout, the agent harness and `npm audit`.
 
 ## Deployment
 

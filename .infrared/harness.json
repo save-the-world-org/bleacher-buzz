@@ -25,8 +25,8 @@
       },
       {
         "label": "build",
-        "cmd": "NEXT_BUILD_DIR=.next-build npm run build",
-        "repair": "The production build, into .next-build/ so a running dev server's .next/ is left alone. It fetches the two Google fonts (next/font), so it needs the network."
+        "cmd": "npm run build:image",
+        "repair": "The production build as the image build runs it: a copy of the app in a directory of its own, with node_modules linked from this checkout (scripts/build-as-image.mjs), as Paketo's npm-install buildpack links it from a layer. Run npm ci first. It fetches the two Google fonts (next/font), so it needs the network. A failure here that a plain next build does not show is that layout: package.json's build keeps --webpack, since Turbopack resolves nothing outside the app's own directory."
       },
       {
         "label": "dependencies",

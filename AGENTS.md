@@ -28,6 +28,7 @@ The code:
 | `src/lib/season.ts` | the sample season, its `.ics` file and Google Calendar links |
 | `src/lib/calendar.ts` | the one check on a team's calendar address |
 | `project.toml`, `logo.svg` | how Infrared's kpack builds the image; the Product's logo |
+| `scripts/build-as-image.mjs` | the gate's production build, in the image build's layout |
 
 The api that keeps the data and decides who sees what is
 [save-the-world-org/bleacher-buzz-api](https://github.com/save-the-world-org/bleacher-buzz-api);
@@ -36,8 +37,10 @@ is the one its addresses serve.
 
 ## The gate
 
-`npm run verify` runs the type check, the production build (into `.next-build/`),
-the harness and `npm audit` of the runtime packages. The manifest's
+`npm run verify` runs the type check, the production build as the image build
+runs it (`npm run build:image`: a copy of the app with `node_modules` linked from
+outside it, as Paketo links it from a layer), the harness and `npm audit` of the
+runtime packages. The manifest's
 `verify.layers` splits it into steps, each with what to do when it fails. There
 are no unit tests yet: drive the app (below) for anything a user sees.
 

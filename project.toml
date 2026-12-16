@@ -10,6 +10,10 @@ name = "bleacher-buzz"
 [io.buildpacks]
 exclude = [".git/", "node_modules/", ".next/", ".next-build/", "*.tsbuildinfo", ".infrared/", ".claude/", "AGENTS.md", "CLAUDE.md"]
 
+# The build runs webpack (`next build --webpack`), not Next 16's default Turbopack: the npm-install buildpack links
+# node_modules from a layer outside /workspace, and Turbopack resolves nothing outside its root, so it cannot find next
+# itself. npm run verify builds the same way (npm run build:image, scripts/build-as-image.mjs).
+#
 # Buildpacks run no npm script on their own: the Next build (package.json's `build`, which forces NODE_ENV=production)
 # has to be asked for, or `next start` finds no .next to serve.
 [[io.buildpacks.build.env]]

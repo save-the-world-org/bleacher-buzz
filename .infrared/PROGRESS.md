@@ -18,3 +18,15 @@ the nameless allergy notes on the snack sheet, with no console errors beyond the
 
 **Next.** The Product's first release into `bleacher-buzz-rc`, then the season and the bulletin as the team's data
 rather than samples in code.
+
+## 2026-12-16: the image builds (webpack under Paketo)
+
+**Done.** The first build on Infrared failed in `next build`: Turbopack could not find `next/package.json`. The build
+runs webpack (`next build --webpack`), and the gate's build step, `npm run build:image`, builds a copy of the app with
+`node_modules` linked from outside it, as the image build does, so the gate fails where the image build would.
+
+**Learned.** Paketo's npm-install buildpack installs the packages in a layer outside `/workspace` and links
+`node_modules` to it; Next 16's Turbopack resolves nothing outside the app's own directory, so it fails there and
+nowhere a workstation would notice. This is the first Next.js app built on Infrared.
+
+**Next.** The rebuild, then the release into `bleacher-buzz-rc` with the api.
